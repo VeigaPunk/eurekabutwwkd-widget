@@ -52,6 +52,7 @@ if '"custom/eurekabutwwkd"' not in text:
     "interval": 30,
     "signal": 14,
     "tooltip": true,
+    "exec-on-event": false,
     "format": "{}",
     "on-click": "~/.local/bin/eurekabutwwkd capture",
     "on-click-right": "~/.local/bin/eurekabutwwkd list"
