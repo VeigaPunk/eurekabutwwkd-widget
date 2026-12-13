@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import os
-import signal
 import subprocess
 from datetime import datetime, timezone
 
@@ -23,6 +21,7 @@ from eurekabutwwkd.notes import (
     summary,
     update_note,
 )
+from eurekabutwwkd.waybar import ping_waybar
 
 FONT = "JetBrainsMonoNL Nerd Font Mono"
 
@@ -117,21 +116,6 @@ button.slip:hover {{
   background: #1f48b2;
 }}
 """
-
-
-def ping_waybar() -> None:
-    if os.environ.get("EUREKABUTWWKD_NO_SIGNAL"):
-        return
-    try:
-        number = int(signal.SIGRTMIN) + 14
-        subprocess.run(
-            ["pkill", f"-{number}", "waybar"],
-            check=False,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-    except (OSError, ValueError):
-        pass
 
 
 class Board:

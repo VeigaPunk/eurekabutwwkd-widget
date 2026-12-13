@@ -43,7 +43,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if cmd == "add":
         from eurekabutwwkd.notes import add_note
-        from eurekabutwwkd.ui import ping_waybar
+        from eurekabutwwkd.waybar import ping_waybar
 
         body = " ".join(args[1:]) if len(args) > 1 else sys.stdin.read()
         try:
